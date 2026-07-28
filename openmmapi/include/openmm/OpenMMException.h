@@ -32,6 +32,7 @@
 
 #include <exception>
 #include <string>
+#include "internal/windowsExport.h"
 
 namespace OpenMM {
 
@@ -39,12 +40,11 @@ namespace OpenMM {
  * This class is used for all exceptions thrown by OpenMM.
  */
 
-class OpenMMException : public std::exception {
+class OPENMM_EXPORT OpenMMException : public std::exception {
 public:
     explicit OpenMMException(const std::string& message) : message(message) {
     }
-    ~OpenMMException() throw() {
-    }
+    ~OpenMMException() throw();
     const char* what() const throw() {
         return message.c_str();
     }

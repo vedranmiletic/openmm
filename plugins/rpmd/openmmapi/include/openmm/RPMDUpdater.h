@@ -44,6 +44,7 @@ namespace OpenMM {
 
 class OPENMM_EXPORT_RPMD RPMDUpdater : public ForceImpl {
 public:
+    virtual ~RPMDUpdater();
     virtual void updateRPMDState(ContextImpl& context) = 0;
 };
 
